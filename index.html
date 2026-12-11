@@ -71,7 +71,11 @@ body{
 .hero-text .wordmark,.hero-text .tag,.hero-text .status-badge,.hero-text h1{
      text-shadow:0 0 8px var(--paper),0 0 16px var(--paper),0 0 24px var(--paper)}
 .hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:1rem;height:100%;justify-content:space-between}
-.wordmark{font-size:2.6rem;font-weight:900;letter-spacing:0.3em;color:var(--ink)}
+.wordmark{font-size:2.6rem;font-weight:900;letter-spacing:0.3em;color:var(--ink);min-height:1.15em}
+.tag{min-height:1.2em}
+.caret::after{content:"";display:inline-block;width:0.5em;height:0.95em;vertical-align:-0.1em;
+  background:currentColor;animation:mn-blink 1s steps(1) infinite}
+.top h1{min-height:3.9em}
 .tag{font-size:0.98rem;font-weight:700;letter-spacing:0.18em;color:var(--quiet);margin-top:0.45rem}
 .top-logo-wrap{perspective:1000px;flex:0 0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.14))}
 .top h1{margin:0;text-align:right;font-size:clamp(1.1rem,1.9vw,1.75rem);white-space:nowrap;color:var(--green)}
@@ -382,24 +386,19 @@ footer{margin-top:4.5rem;padding-top:0;border-top:0;
 .mn-cursor.click svg{transform:scale(.85)}
 .mn-cursor svg{transition:transform .08s;transform-origin:0 0}
 
-.retro{position:relative;max-width:988px;width:96%;margin:5rem auto 0;aspect-ratio:1200/700;cursor:pointer;
-  filter:drop-shadow(0 18px 28px rgba(0,0,0,.14))}
+.retro{position:relative;max-width:988px;width:96%;margin:5rem auto 0;cursor:pointer;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
 .retro>img{position:absolute;inset:0;width:100%;height:100%;display:block;color:transparent;font-size:0}
-.retro-screen{position:absolute;left:29.3%;top:10.3%;width:41.4%;height:45.2%;border-radius:6.6% / 10.4%;
-  overflow:hidden;container-type:inline-size;background:#fdfefd}
-.retro-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(12,1fr)}
-.retro-grid i{background:#0e1f17;box-shadow:0 0 0 0.6px #0e1f17;opacity:0;transition:opacity 0s}
-.retro.is-on .retro-grid i{opacity:1}
+.retro-screen{position:relative;width:100%;border-radius:14px;
+  overflow:hidden;container-type:inline-size;background:#0f1a14}
 .retro-screen::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
-.retro-text{position:relative;z-index:1;margin:0;padding:9cqw 8cqw;font-size:5cqw;line-height:1.45;
-  color:var(--ink);transition:color 1.2s ease 2s,text-shadow 1.2s ease 2s}
-.retro-text b{transition:color 1.2s ease 2s}
+.retro-text{position:relative;z-index:1;margin:0;padding:4.6cqw 5cqw;font-size:2.55cqw;line-height:1.55;
+  color:#7cf0a4;text-shadow:0 0 6px rgba(124,240,164,.55);min-height:3em}
+.retro-text b{color:#f2a24a}
 .retro-cur{display:inline-block;width:0.6em;height:1.05em;vertical-align:-0.15em;background:currentColor;opacity:0}
-.retro.is-on .retro-screen::after{opacity:1;transition:opacity .6s ease 2s}
-.retro.is-on .retro-text{color:#7cf0a4;text-shadow:0 0 6px rgba(124,240,164,.55)}
-.retro.is-on .retro-text b{color:#f2a24a}
-.retro.is-on .retro-cur{opacity:1;animation:mn-blink 1s steps(1) 3.2s infinite}
+.retro.is-on .retro-screen::after{opacity:1;transition:opacity .5s ease}
+.retro.is-on .retro-cur{opacity:1;animation:mn-blink 1s steps(1) infinite}
 
 .pull{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:4.6rem}
 .pull-line{width:100%;height:2px;background:var(--ink);opacity:.85}
@@ -513,7 +512,6 @@ footer{margin-top:4.5rem;padding-top:0;border-top:0;
     transition-duration:0.01ms !important}
   html{scroll-behavior:auto}
   .moneu-reveal .moneu-color{opacity:1;--moneu-r:100%}
-  .retro .retro-grid i{opacity:1}
 }
 
 /* the path through the instructions is four numbered steps */
@@ -527,7 +525,7 @@ footer{margin-top:4.5rem;padding-top:0;border-top:0;
 #win-mining h2::before,#mining h2::before{
   flex:0 0 auto;margin-right:0.5rem;color:var(--green);
   font-size:1.46rem;font-weight:700;letter-spacing:0}
-pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.winbox::before,pre::before{font-family:ui-monospace,"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace}
+pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.retro-text,.winbox::before,pre::before{font-family:ui-monospace,"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace}
 
 /* the config file is read on a dark sheet so the password stands out */
 #configPre{background:linear-gradient(135deg,#1e2228 0%,#101316 100%);color:#f4f6f8;border-color:#0b0d10}
@@ -560,7 +558,7 @@ pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.winbox::before,pre::before{font-fam
       <div class="top-logo-wrap">
         <img src="logo.png" alt="MONEU logo" width="184" height="184">
       </div>
-      <h1 translate="no">MONEU is just MONEU<br>Shielded by Noise<br>Sent worldwide</h1>
+      <h1 translate="no">MONEU is MONEU<br>Shielded by Noise<br>Sent worldwide</h1>
     </div>
   </div>
 </div>
@@ -950,9 +948,7 @@ logips=false</pre>
 </div>
 
 <figure class="retro" id="retro" aria-label="Official website of MONEU">
-  <img src="moneu_retro.webp" alt="An old computer from the eighties" width="1200" height="700">
   <div class="retro-screen">
-    <div class="retro-grid" aria-hidden="true"></div>
     <p class="retro-text" data-i18n="retro">Official website of <b translate="no">MONEU</b>.<br>The Post-Quantum proof of work blockchain secured by OTPleaf technology.<span class="retro-cur"></span></p>
   </div>
 </figure>
@@ -1104,27 +1100,69 @@ document.addEventListener('DOMContentLoaded', () => {
   const stand = document.querySelector('.stand');
   if (stand) setTimeout(() => stand.classList.add('is-on'), calm ? 0 : 700);
 
+  const makeTyper = (el) => {
+    const parts = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) parts.push({ node: c, full: c.nodeValue });
+      else if (c.nodeType === 1 && !c.classList.contains('retro-cur')) walk(c);
+    });
+    walk(el);
+    const cur = el.querySelector('.retro-cur');
+    const show = (upto) => {
+      let left = upto, last = null;
+      parts.forEach((p) => {
+        const take = Math.max(0, Math.min(p.full.length, left));
+        p.node.nodeValue = p.full.slice(0, take);
+        if (take > 0) last = p.node;
+        left -= p.full.length;
+      });
+      if (cur) {
+        if (last && last.parentNode) last.parentNode.insertBefore(cur, last.nextSibling);
+        else if (parts[0] && parts[0].node.parentNode) parts[0].node.parentNode.insertBefore(cur, parts[0].node);
+      }
+    };
+    const total = parts.reduce((a, p) => a + p.full.length, 0);
+    let timer = null;
+    const run = (speed, done) => {
+      clearInterval(timer);
+      let k = 0; show(0);
+      timer = setInterval(() => {
+        show(++k);
+        if (k >= total) { clearInterval(timer); if (done) done(); }
+      }, speed);
+    };
+    return { show, total, run };
+  };
+
+  const wm = document.querySelector('.top .wordmark');
+  const tg = document.querySelector('.top .tag');
+  const hd = document.querySelector('.top h1');
+  if (wm && tg && hd && !calm) {
+    const tw = makeTyper(wm), tt = makeTyper(tg), th = makeTyper(hd);
+    tw.show(0); tt.show(0); th.show(0);
+    wm.classList.add('caret');
+    tw.run(70, () => {
+      wm.classList.remove('caret');
+      tg.classList.add('caret');
+      tt.run(26, () => tg.classList.remove('caret'));
+      hd.classList.add('caret');
+      th.run(26, () => hd.classList.remove('caret'));
+    });
+  }
+
   const retro = document.getElementById('retro');
   if (retro) {
-    const grid = retro.querySelector('.retro-grid');
-    const cells = [];
-    for (let i = 0; i < 240; i++) { const c = document.createElement('i'); grid.appendChild(c); cells.push(c); }
-    const shuffle = () => {
-      const order = cells.map((c, i) => i).sort(() => Math.random() - 0.5);
-      order.forEach((idx, k) => { cells[idx].style.transitionDelay = (0.15 + k * 0.007 + Math.random() * 0.05).toFixed(3) + 's'; });
-    };
-    shuffle();
-    retro.addEventListener('click', shuffle, true);
-    if (calm || !('IntersectionObserver' in window)) { retro.classList.add('is-on'); }
+    const tr = makeTyper(retro.querySelector('.retro-text'));
+    const play = () => { retro.classList.add('is-on'); tr.run(24); };
+    if (calm || !('IntersectionObserver' in window)) { retro.classList.add('is-on'); tr.show(tr.total); }
     else {
+      tr.show(0);
       const rio = new IntersectionObserver((e) => {
-        if (e[0].isIntersecting) { retro.classList.add('is-on'); rio.disconnect(); }
+        if (e[0].isIntersecting) { play(); rio.disconnect(); }
       }, { threshold: 0.5 });
       rio.observe(retro);
     }
-    retro.addEventListener('click', () => {
-      retro.classList.remove('is-on'); void retro.offsetWidth; retro.classList.add('is-on');
-    });
+    retro.addEventListener('click', play);
   }
 
   const reveal = document.getElementById('moneuReveal');
