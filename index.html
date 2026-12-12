@@ -83,12 +83,10 @@ body{
   transition:transform 1.1s cubic-bezier(0.22,0.61,0.36,1);
   transform-style:preserve-3d;will-change:transform}
 .top-logo-wrap:hover img{transform:rotateY(360deg)}
+@media (min-width:761px){.top-logo-wrap img{width:220px;margin:-33px}}
 
-.status-badge{display:inline-flex;align-items:center;gap:0.7rem;font-size:0.96rem;
-  font-weight:700;letter-spacing:0.18em;color:var(--green);margin-top:0.75rem;
-  background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border:1.5px solid rgba(22,122,60,.35);border-radius:999px;padding:0.32rem 0.95rem;
-  box-shadow:0 4px 14px -4px rgba(22,122,60,.22)}
+.status-badge{display:flex;width:fit-content;align-items:center;gap:0.7rem;font-size:0.96rem;
+  font-weight:700;letter-spacing:0.18em;color:var(--green);margin-top:0.9rem}
 .status-text{display:flex;flex-direction:column;line-height:1.25}
 .pulse-dot{width:10px;height:10px;flex:0 0 auto;background-color:var(--green-bright);
   border-radius:50%;box-shadow:0 0 0 0 rgba(31,161,80,0.6);
@@ -122,6 +120,8 @@ a.go,.copy-btn,.gen-btn{
   cursor:pointer;max-width:100%;
   transition:color .22s ease,border-color .22s ease,box-shadow .24s cubic-bezier(.16,1,.3,1),transform .24s cubic-bezier(.16,1,.3,1),background .22s ease}
 a.go{font-size:0.85rem;padding:0.82rem 1.65rem;position:relative;overflow:hidden;gap:0.7rem}
+.actions a.go{border-radius:0}
+@media (min-width:601px){.actions a.go.go-pkg{padding-top:0.55rem;padding-bottom:0.55rem}.actions a.go:not(.go-pkg){padding-top:0.6rem;padding-bottom:0.6rem}}
 a.go::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
   transform:skewX(-22deg);transition:left .65s cubic-bezier(.16,1,.3,1);pointer-events:none}
@@ -133,6 +133,8 @@ a.go:hover,a.go:focus-visible,.copy-btn:hover,.copy-btn:focus-visible,
   transform:translateY(-2px)}
 a.go:active,.copy-btn:active,.gen-btn:active{transform:translateY(0)}
 a.go.go-pkg{width:27rem;justify-content:space-between;padding:0.95rem 1.3rem}
+@media (min-width:1100px){a.go.go-pkg{width:29rem}.actions a.go{font-size:0.8125rem}}
+a.go.go-apk::before,a.go.go-report::before{content:"\200b";flex:0 0 auto;width:0;font-size:0.7rem;font-weight:700;padding:0.16rem 0;border:1px solid transparent;margin-right:-0.7rem}
 a.go.go-pkg .lbl,a.go.go-src .lbl{flex:1;text-align:center}
 a.go.go-src{justify-self:start;background:var(--sheet);color:var(--ink);border-color:var(--ink)}
 a.go.go-paper{justify-self:end;background:var(--sheet);color:var(--ink);border-color:var(--ink)}
@@ -148,7 +150,7 @@ a.go.go-explorer:hover,a.go.go-explorer:focus-visible{color:#ffffff;border-color
 .pill.doc{background:rgba(184,92,18,.12);border-color:rgba(184,92,18,.42);color:var(--orange)}
 a.go.go-pkg:not(.go-report){background:linear-gradient(135deg,#343a44 0%,#1c1f26 100%);color:#f4f6f8;border-color:#0e1014}
 a.go.go-pkg:not(.go-report):hover,a.go.go-pkg:not(.go-report):focus-visible{color:#ffffff;border-color:#0e1014}
-a.go.go-pkg:not(.go-report) .pill{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.4);color:inherit}
+a.go.go-pkg:not(.go-report) .pill{background:none;border-color:transparent;color:inherit}
 a.go.go-pkg.go-report{background:var(--sheet);color:var(--ink);border-color:var(--ink)}
 a.go.go-pkg.go-report:hover,a.go.go-pkg.go-report:focus-visible,
 a.go.go-paper:hover,a.go.go-paper:focus-visible{color:var(--orange);border-color:var(--orange);
@@ -157,6 +159,7 @@ a.go.go-paper:hover,a.go.go-paper:focus-visible{color:var(--orange);border-color
 a.plain{color:var(--ink);text-decoration:underline;text-decoration-color:var(--soft);
         text-decoration-thickness:2px;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
 a.plain:hover,a.plain:focus-visible{color:var(--green);text-decoration-color:var(--green);outline:none}
+a.plain.forum,a.plain.forum:hover,a.plain.forum:focus-visible{text-decoration:none}
 
 .shield-line{width:100%;margin:4rem auto 0;padding:0 0.5rem;text-align:center;
   font-weight:700;font-size:clamp(1.1rem,1.9vw,1.75rem);line-height:1.4;letter-spacing:0.04em;
@@ -174,7 +177,7 @@ a.plain:hover,a.plain:focus-visible{color:var(--green);text-decoration-color:var
 
 .code-wrapper{position:relative;margin:0.6rem 0 1.4rem}
 .code-wrapper pre{margin:0}
-pre{background:var(--sheet);color:var(--term);border:2px solid var(--ink);border-radius:var(--radius-md);
+pre{background:var(--sheet);color:var(--term);border:2px solid transparent;border-radius:var(--radius-md);
     box-shadow:var(--shadow-soft);
     padding:2.6rem 1.3rem 1.15rem;margin:1.2rem 0;position:relative;
     overflow-x:auto;font:inherit;font-size:0.86rem;line-height:1.68;font-weight:600}
@@ -236,16 +239,16 @@ pre.dump .hex-line:hover{background:rgba(227,182,90,.14);color:#f6e0a8;cursor:cr
 
 .os-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem;margin-top:3.6rem}
 .os-head div,.os-head button{font-weight:700;text-align:center;font-size:1.05rem;letter-spacing:0.28em;
-  padding:0 0 0.5rem;border:0;border-bottom:2px solid var(--ink);background:none;box-shadow:none}
+  padding:0 0 0.5rem;border:0;border-bottom:2px solid transparent;background:none;box-shadow:none}
 .os-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem;align-items:start}
 .os-row section{min-width:0}
 .os-row h2{margin-top:2.4rem}
 .os-row pre{font-size:0.8rem}
 .os-head button{font-family:inherit;color:inherit;margin:0;border-radius:0;cursor:default;appearance:none;-webkit-appearance:none}
 @media (min-width:1181px){
-  .os-pick .os-head button{cursor:pointer;color:var(--quiet);border-bottom-color:rgba(20,23,21,.18);transition:color .2s,border-color .2s}
-  .os-pick .os-head button:hover{color:var(--ink)}
-  .os-pick.os-win .os-head button[data-os="win"],.os-pick.os-linux .os-head button[data-os="linux"]{color:var(--ink);border-bottom-color:var(--ink)}
+  .os-pick .os-head button{cursor:pointer;color:var(--quiet);opacity:.45;transition:color .2s,opacity .2s}
+  .os-pick .os-head button:hover{color:var(--ink);opacity:1}
+  .os-pick.os-win .os-head button[data-os="win"],.os-pick.os-linux .os-head button[data-os="linux"]{color:var(--ink);opacity:1}
   .os-pick .os-row{grid-template-columns:minmax(0,1fr)}
   .os-pick.os-win #requirements,.os-pick.os-win #install,.os-pick.os-win #wallet,.os-pick.os-win #mining,
   .os-pick.os-linux #win-requirements,.os-pick.os-linux #firewall,.os-pick.os-linux #win-install,
@@ -416,7 +419,7 @@ footer{margin-top:4.5rem;padding-top:0;border-top:0;
 .pull-tab{position:relative;z-index:2;margin-top:-2px;display:inline-flex;flex-direction:column;align-items:center;gap:0.15rem;padding:0.65rem 3.4rem 0.75rem;background:none;border:0;color:var(--ink);font:inherit;font-weight:700;font-size:0.8rem;letter-spacing:0.2em;isolation:isolate}
 .pull-tab::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;transform:perspective(60px) rotateX(-5deg);transform-origin:top;box-shadow:0 10px 22px -8px rgba(0,0,0,.15);transition:transform .25s ease}
 .pull-drawer{width:100%}
-.pull-card{margin-top:1.4rem;padding:0.6rem 0 0}
+.pull-card{margin-top:0;padding:0.6rem 0 0}
 .pull-card .layout{margin-top:0}
 
 .to-top-row{display:flex;justify-content:flex-end;margin-top:1.6rem;padding-right:1.2rem}
@@ -464,9 +467,9 @@ footer{margin-top:4.5rem;padding-top:0;border-top:0;
   #genesis-block{order:18}
   .toc a.osjump{display:inline-block;background:#1c1f26;color:#f4f6f8}
   .toc a.osjump.active{background:#1c1f26;color:#f4f6f8}
-  h2{flex-wrap:wrap;gap:0.45rem;font-size:1.3rem}
+  h2{flex-wrap:wrap;justify-content:flex-start;gap:0.45rem 0.8rem;font-size:1.3rem}
   h2 .os{order:-1;width:fit-content;font-size:0.7rem;letter-spacing:0.16em;color:#f4f6f8;
-         background:#1c1f26;border-radius:999px;padding:0.22rem 0.7rem}
+         background:#1c1f26;border-radius:0;padding:0.22rem 0.7rem}
 }
 @media (max-width:900px){
   .fw-grid{grid-template-columns:minmax(0,1fr);gap:0}
@@ -486,7 +489,7 @@ footer{margin-top:4.5rem;padding-top:0;border-top:0;
   .top-logo-wrap{order:-1}
   .top .wordmark{padding-left:0.3em}
   .top h1{order:1;width:100%;max-width:none;text-align:center;margin:0.4rem 0 0}
-  .top a.go.go-explorer{margin-left:auto;margin-right:auto}
+  .top a.go.go-explorer,.top .status-badge{margin-left:auto;margin-right:auto}
   .hero-art{position:relative;left:auto;top:auto;transform:none;width:100%;order:2;margin-top:0.6rem;
     -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
             mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
@@ -499,6 +502,7 @@ footer{margin-top:4.5rem;padding-top:0;border-top:0;
 @media (max-width:600px){
   a.go.go-pkg{font-size:0.7rem;letter-spacing:0.04em;padding:0.85rem 0.8rem;gap:0.45rem}
   .pill{font-size:0.62rem;padding:0.12rem 0.42rem}
+  a.go.go-apk::before,a.go.go-report::before{font-size:0.62rem;padding:0.12rem 0;margin-right:-0.45rem}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -525,17 +529,6 @@ footer{margin-top:4.5rem;padding-top:0;border-top:0;
   .moneu-reveal .moneu-color{opacity:1;--moneu-r:100%}
 }
 
-/* the path through the instructions is four numbered steps */
-#win-requirements h2::before,#requirements h2::before{content:"1"}
-#win-install h2::before,#install h2::before{content:"2"}
-#win-wallet h2::before,#wallet h2::before{content:"3"}
-#win-mining h2::before,#mining h2::before{content:"4"}
-#win-requirements h2::before,#requirements h2::before,
-#win-install h2::before,#install h2::before,
-#win-wallet h2::before,#wallet h2::before,
-#win-mining h2::before,#mining h2::before{
-  flex:0 0 auto;margin-right:0.5rem;color:var(--green);
-  font-size:1.46rem;font-weight:700;letter-spacing:0}
 pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.retro-text,.winbox::before,pre::before{font-family:ui-monospace,"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace}
 
 /* the config file is read on a dark sheet so the password stands out */
@@ -546,6 +539,10 @@ pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.retro-text,.winbox::before,pre::bef
 .code-wrapper:has(#configPre){width:min(420px,100%);margin-left:auto;margin-right:auto}
 @media (min-width:601px){#configPre{line-height:2.2;padding-bottom:1.6rem}}
 #config .cmdlabel,#config .gen-btn{display:block;width:fit-content;margin-left:auto;margin-right:auto;text-align:center}
+a.go,a.go.go-explorer,.status-badge,.gen-btn,.copy-btn,.toc a,.to-top,.pull-tab::before{border-radius:0}
+.top,h2,dl div,.steps li{border-bottom:0}
+dl{border-top:0}
+.toc,html[dir=rtl] .toc{border-left:0;border-right:0}
 </style>
 </head>
 <body>
@@ -560,11 +557,11 @@ pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.retro-text,.winbox::before,pre::bef
     <div>
       <div class="wordmark" translate="no">MONEU</div>
       <div class="tag" data-i18n="tag">PROOF OF WORK BLOCKCHAIN</div>
+      <a class="go go-explorer" rel="noopener noreferrer external" href="https://explorer.moneu.cc" data-i18n="explorer">BLOCK EXPLORER</a>
       <div class="status-badge">
         <span class="pulse-dot"></span>
         <span class="status-text" data-i18n="status">NETWORK OPERATIONAL</span>
       </div>
-      <a class="go go-explorer" rel="noopener noreferrer external" href="https://explorer.moneu.cc" data-i18n="explorer">BLOCK EXPLORER</a>
     </div>
     <div class="hero-right">
       <div class="top-logo-wrap">
@@ -578,10 +575,10 @@ pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.retro-text,.winbox::before,pre::bef
 <div class="actions">
 <a class="go go-src" rel="noopener noreferrer external" href="https://github.com/natusor/MONEU" ><span class="lbl" data-i18n="src">SOURCE CODE</span></a>
 <div class="pkgs">
-<a class="go go-pkg go-apk" rel="noopener noreferrer external" href="https://github.com/natusor/MONEU_android/raw/fda98985a991ced1d7aa2d8364315ee2d13d4126/MONEU-Wallet.apk"><span class="lbl">MONEU ANDROID FOR MOBILE PHONES</span><span class="pill">APK</span></a>
+<a class="go go-pkg go-apk" rel="noopener noreferrer external" href="https://github.com/natusor/MONEU_android/raw/fda98985a991ced1d7aa2d8364315ee2d13d4126/MONEU-Wallet.apk"><span class="lbl">MONEU ANDROID FOR MOBILE PHONES</span></a>
 <a class="go go-pkg" rel="noopener noreferrer external" href="https://github.com/natusor/MONEU_linux/raw/63736ea158da107a97f179401651dd02dd55abb3/moneu-0.2.5-linux-x86_64.tar.gz" ><span class="lbl" data-i18n="pkg_linux">MONEU PACKAGE FOR LINUX x86_64</span><span class="pill">TAR.GZ</span></a>
 <a class="go go-pkg go-win" rel="noopener noreferrer external" href="https://github.com/natusor/MONEU_windows/raw/62796786d62a930bc9479c6beaa2aae626fa81c9/moneu-0.2.5-windows-x86_64.zip" ><span class="lbl" data-i18n="pkg_win">MONEU PACKAGE FOR WINDOWS x86_64</span><span class="pill">ZIP</span></a>
-<a class="go go-pkg go-report" target="_blank" rel="noopener noreferrer external" href="https://github.com/natusor/MONEU-Website/raw/main/MONEU-Security-Analysis.pdf"><span class="lbl">SECURITY ANALYSIS</span><span class="pill doc">PDF</span></a>
+<a class="go go-pkg go-report" target="_blank" rel="noopener noreferrer external" href="https://github.com/natusor/MONEU-Website/raw/main/MONEU-Security-Analysis.pdf"><span class="lbl">SECURITY ANALYSIS</span></a>
 <a class="plain forum" rel="noopener noreferrer external" href="https://bitcointalk.org/index.php?topic=5592489.0;all" data-i18n="forum" style="margin-top:0.9rem">MONEU ANNOUNCEMENT ON BITCOINTALK</a>
 </div>
 <a class="go go-paper" rel="noopener noreferrer external" href="https://github.com/natusor/MONEU/blob/main/MONEU-White-Paper_EN.md" data-i18n="paper">WHITE PAPER</a>
@@ -646,8 +643,6 @@ pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.retro-text,.winbox::before,pre::bef
 <p class="shield-line">POST QUANTUM SHIELD IN THE CORE BASED ON OTPLEAF TECHNOLOGY PROTECTS YOUR COINS AND TRANSACTIONS</p>
 
 <div class="pull">
-<div class="pull-line"></div>
-<div class="pull-tab"><span class="pull-label"><span>INSTRUCTIONS AND COMMANDS</span></span></div>
 <div class="pull-drawer"><div class="pull-inner">
 <div class="pull-card">
 <div class="layout">
@@ -665,9 +660,8 @@ pre,code,.wordmark,.cmds dt,.mn-stage,.dump,.retro-text,.winbox::before,pre::bef
   <a href="#nodes" data-i18n="t_nodes">NODES</a>
   <a href="#care" data-i18n="t_care">CARE</a>
   <a href="#shield" data-i18n="t_shield">SHIELD</a>
-  <a href="#specs" data-i18n="t_specs">SPECS</a>
-  <a href="#config" data-i18n="t_config">CONFIG</a>
-  <a href="#genesis-block" data-i18n="t_genesis">GENESIS BLOCK</a>
+  <a href="#specs" data-i18n="t_specs">SPECIFICATION</a>
+  <a href="#config" data-i18n="t_config">CONFIGURATION</a>
 </nav>
 
 <main class="content">
@@ -872,7 +866,7 @@ their wallet.</p>
 </section>
 
 <section id="specs">
-<h2 data-i18n="t_specs">SPECS</h2>
+<h2 data-i18n="t_specs">SPECIFICATION</h2>
 <dl>
 <div><dt data-i18n="s_cons">Consensus</dt><dd data-i18n="v_cons">Proof of work with a single SHA-256</dd></div>
 <div><dt data-i18n="s_sig">Signatures</dt><dd>Ed25519</dd></div>
@@ -890,9 +884,9 @@ their wallet.</p>
 </section>
 
 <section id="config">
-<h2 data-i18n="t_config">CONFIG</h2>
+<h2 data-i18n="t_config">CONFIGURATION</h2>
 <button class="gen-btn" id="genPasswordBtn" data-i18n="gen">[ GENERATE SECURE PASSWORD ]</button>
-<div class="cmdlabel" data-i18n="l_conf">CONFIG FILE &nbsp;~/.moneu/moneu.conf</div>
+<div class="cmdlabel" data-i18n="l_conf">CONFIGURATION FILE &nbsp;~/.moneu/moneu.conf</div>
 <pre id="configPre" translate="no" data-title="moneu.conf">rpcuser=moneu
 rpcpassword=<span id="rpcPassVal">PUT-A-LONG-RANDOM-STRING-HERE</span>
 rpcbind=127.0.0.1
